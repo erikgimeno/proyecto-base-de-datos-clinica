@@ -1,0 +1,82 @@
+CLIENTE(
+    dni PK,
+    nombre NOT NULL,
+    direccion NOT NULL,
+    telefono NOT NULL
+)
+
+MASCOTA(
+    cod_mascota PK,
+    nombre NOT NULL,
+    fecha_nacimiento NOT NULL,
+    raza NOT NULL,
+    peso NOT NULL,
+    dni_cliente FK NOT NULL
+)
+
+CARTILLA_SANITARIA(
+    id_cartilla PK,
+    cod_mascota FK NOT NULL UNIQUE
+)
+
+EMPLEADO(
+    cod_empleado PK,
+    nombre NOT NULL,
+    fecha_contratacion NOT NULL,
+    salario NOT NULL
+)
+
+VETERINARIO(
+    cod_empleado PK,
+    num_colegiado NOT NULL UNIQUE,
+    especialidad NOT NULL
+)
+
+AUXILIAR(
+    cod_empleado PK,
+    area_apoyo NOT NULL
+)
+
+CONSULTA(
+    num_consulta PK,
+    fecha NOT NULL,
+    diagnostico NOT NULL,
+    importe NOT NULL,
+    cod_empleado FK NOT NULL
+)
+
+TRATAMIENTO(
+    cod_tratamiento PK,
+    nombre NOT NULL,
+    coste NOT NULL
+)
+
+PRESCRIPCION(
+    id_prescripcion PK,
+    medicamento NOT NULL,
+    dosis NOT NULL,
+    duracion NOT NULL,
+    num_consulta FK NOT NULL
+)
+
+
+TABLA INTERMEDIA N:M
+
+CONSULTA_TRATAMIENTO(
+    num_consulta FK,
+    cod_tratamiento FK
+)
+
+
+RELACION REFLEXIVA
+
+VETERINARIO(
+    cod_empleado PK,
+    num_colegiado UNIQUE,
+    especialidad,
+    supervisor FK
+)
+
+
+El modelo obtenido cumple 1FN, 2FN y 3FN, ya que todos los atributos son atómicos, no existen dependencias parciales ni dependencias transitivas entre atributos no clave.
+
